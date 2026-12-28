@@ -35,6 +35,7 @@ LEARNERS = {
     "seldon": Learner((200, 500), True),
     "seldon-mini": Learner((200, 500), True),
     "inpriora": Learner((200, 800), True),
+    "tabpoint": Learner((200, 1200), True),
     "kumo-small": Learner((200, 600), True),
     "kumo-medium": Learner((200, 600), True),
     "kumo-large": Learner((200, 600), True),
@@ -211,6 +212,20 @@ def make_learner(name, task, device="cuda", n_base=None, params=None):
         return make_pipeline(
             _Frame(n_base, missing_categories=True),
             model(device=device, random_seed=1234),
+        )
+
+    if name == "tabpoint":
+        # A fixed, deterministic protocol: no hyperparameter and no seed
+        import tabpoint
+        from tabpoint import TabPOINTClassifier, TabPOINTRegressor
+
+        if str(device).startswith("cuda"):
+            # torch.compile and FlashAttention-4 (in the extra): the same
+            # predictions up to half-precision rounding, faster on long tables
+            tabpoint.set_speed_options(compile=True, flash_attention_from=2048)
+        model = TabPOINTRegressor if regression else TabPOINTClassifier
+        return make_pipeline(
+            _Frame(n_base, missing_categories=True), model(device=device)
         )
 
     if name.startswith("kumo"):
