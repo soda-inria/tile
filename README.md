@@ -187,6 +187,7 @@ the table.
 | Seldon | `seldon` | 200 to 500 | ✓ |
 | Seldon-mini | `seldon-mini` | 200 to 500 | ✓ |
 | InPriora | `inpriora` | 200 to 800 | ✓ |
+| TabPOINT | `tabpoint` | 200 to 1,200 | ✓ |
 | KumoTabular (small, medium, large) | `kumo-small`, `kumo-medium`, `kumo-large` | 200 to 600 | ✓ |
 | RealMLP | `realmlp` | none | |
 | XGBoost | `xgboost` | none | |

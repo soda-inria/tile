@@ -30,6 +30,7 @@ causilo = ["causilo==1.0.2"]  # Causilo 1.0
 causilo15 = ["causilo==1.5.0"]  # Causilo 1.5, and 1.0
 seldon = ["neuralk-oss==0.3.0"]  # Seldon and Seldon-mini
 inpriora = ["inpriora @ git+https://github.com/ai-for-data/inpriora.git@4b0d403c22100751e38765388273d3f32858d61c"]
+tabpoint = ["tabpoint[fast] @ git+https://github.com/rgklab/tabpoint.git@7f8bd5dea4e70948d7182e35c3e537db3e79f1f5"]
 kumo = ["structured-data-models==0.2.1"]
 realmlp = ["pytabkit==1.7.3"]
 xgboost = ["xgboost==3.2.0"]

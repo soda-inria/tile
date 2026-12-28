@@ -7,6 +7,11 @@ minor version (0.x.0) may change the API.
 
 ## [Unreleased]
 
+### Added
+
+- Learner: TabPOINT (`tabpoint`), with its feature window, and the extra
+  `tabpoint`.
+
 ## [0.2.1] - 2026-11-27
 
 ### Fixed
